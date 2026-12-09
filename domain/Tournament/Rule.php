@@ -44,7 +44,7 @@ class Rule extends Identifiable implements Prioritizable
 
     final public function setText(string $text): void
     {
-        if (strlen($text) < self::MIN_LENGTH_TEXT or strlen($text) > self::MAX_LENGTH_TEXT) {
+        if (mb_strlen($text) < self::MIN_LENGTH_TEXT or mb_strlen($text) > self::MAX_LENGTH_TEXT) {
             throw new \InvalidArgumentException(
                 "de tekst moet minimaal " . self::MIN_LENGTH_TEXT . ' karakters bevatten en mag maximaal ' . self::MAX_LENGTH_TEXT . " karakters bevatten",
                 E_ERROR

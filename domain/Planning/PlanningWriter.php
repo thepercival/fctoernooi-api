@@ -59,6 +59,7 @@ final class PlanningWriter
                 // $this->entityManager->persist($roundNumberWithPlanning->roundNumber);
             }
             $conn->commit();
+            $this->cacheService->resetStructure($tournament->getId());
             $this->cacheService->removeCompetitionIdWithoutPlanning($tournament->getCompetition()->getId());
 
             // $json = $this->serializer->serialize($newTournament->getId(), 'json');
