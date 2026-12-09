@@ -50,13 +50,13 @@ final class GuzzleClient
         }
 
         if ($response->getStatusCode() === 202) {
+            if ($updateCache) {
+                $this->cacheService->addCompetitionIdWithoutPlanning($competitionId);
+            }
             $this->logger->info('uncalculated inputConfig : ' . $configuration->getName());
             throw new DomainRecordBeingCalculatedException('planning is being calculated', E_ERROR);
         }
 
-        if ($updateCache) {
-            $this->cacheService->removeCompetitionIdWithoutPlanning($competitionId);
-        }
         return $response->getBody()->getContents();
     }
 
@@ -81,6 +81,9 @@ final class GuzzleClient
             /** @var Planning $planning */
             $planning = $this->serializer->deserialize($planningAsString, Planning::class, 'json');
             $roundNumbersWithPlanning[] = new RoundNumberWithPlanning($roundNumber, $planning);
+        }
+        if ($updateCache && count($roundNumbersWithPlanning) > 0) {
+            $this->cacheService->removeCompetitionIdWithoutPlanning($competition->getId());
         }
         return $roundNumbersWithPlanning;
     }

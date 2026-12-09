@@ -59,7 +59,7 @@ class Tournament extends Identifiable
     protected string|null $location = null;
 
     public const MAX_LENGTH_LOCATION = 80;
-    public const MAX_LENGTH_INTRO = 200;
+    public const MAX_LENGTH_INTRO = 400;
     public const IMG_FOLDER = 'tournaments';
 
 
@@ -253,7 +253,7 @@ class Tournament extends Identifiable
 
     final public function setIntro(string $intro): void
     {
-        if (strlen($intro) > self::MAX_LENGTH_INTRO) {
+        if (mb_strlen($intro) > self::MAX_LENGTH_INTRO) {
             throw new \InvalidArgumentException(
                 'de tekst mag maximaal ' . self::MAX_LENGTH_INTRO . ' karakters bevatten',
                 E_ERROR
